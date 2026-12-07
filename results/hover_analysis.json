@@ -1,0 +1,29 @@
+{
+  "seed0": {
+    "frames": 1000.0,
+    "bonus_frame_share": 0.935,
+    "airborne_share": 1.0,
+    "engine_on_share": 1.0,
+    "final_height": 1.165,
+    "shaped_return": 817.762,
+    "discounted_shaped_return": 512.84
+  },
+  "seed1": {
+    "frames": 1000.0,
+    "bonus_frame_share": 0.931,
+    "airborne_share": 1.0,
+    "engine_on_share": 0.843,
+    "final_height": 0.609,
+    "shaped_return": 874.961,
+    "discounted_shaped_return": 548.593
+  },
+  "seed2": {
+    "frames": 389.35,
+    "bonus_frame_share": 0.561,
+    "airborne_share": 0.897,
+    "engine_on_share": 0.9,
+    "final_height": -0.001,
+    "shaped_return": 463.881,
+    "discounted_shaped_return": 360.456
+  }
+}

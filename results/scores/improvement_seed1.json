@@ -1,0 +1,11 @@
+{
+  "episodes": 100,
+  "mean_score": 275.94169407756283,
+  "std_score": 20.769309120903653,
+  "landing_rate": 1.0,
+  "pad_landing_rate": 1.0,
+  "crash_rate": 0.0,
+  "timeout_rate": 0.0,
+  "mean_length": 257.34,
+  "airborne_fraction": 0.7891116572158835
+}

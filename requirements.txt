@@ -1,7 +1,9 @@
-gymnasium[box2d]==1.4.0
-stable-baselines3==2.9.2
-torch==2.15.0
-numpy==2.5.5
-moviepy==2.2.1
-matplotlib==3.11.2
-pytest==9.2.0
+# Python 3.10 or newer. For the exact versions behind the published results
+# (Python 3.13), use requirements-lock.txt instead.
+gymnasium[box2d]>=1.0,<2
+stable-baselines3>=2.4,<3
+torch>=2.3
+numpy>=1.26
+moviepy>=2.0,<3
+matplotlib>=3.8
+pytest>=8

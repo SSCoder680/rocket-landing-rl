@@ -35,7 +35,21 @@ pytest
 
 If installing Box2D fails with a `swig` error, run `pip install swig` and retry.
 
-To reproduce the results:
+### Watch it fly
+
+No training needed. This opens a window and flies a trained agent:
+
+```bash
+python scripts/watch.py                              # the baseline agent, 3 landings
+python scripts/watch.py --experiment improvement
+python scripts/watch.py --experiment hover_bonus --episodes 1   # the hover bug, about 20 s
+```
+
+Add `--terrain-seed 123` for different terrain. The agents in `demo/` are the training
+seed 0 models.
+
+### Reproduce the results
+
 
 ```bash
 python scripts/random_baseline.py   # the "before" score
@@ -51,8 +65,8 @@ python scripts/sweep_hover.py       # retry B with a smaller bonus
 longer on other machines. To train a single agent:
 `python scripts/train.py --experiment improvement --seed 1`.
 
-Trained models are not committed, so run training before the evaluation and recording
-scripts. `requirements-lock.txt` holds the exact versions used (Python 3.13). Retraining
+Apart from the four demo agents, trained models are not committed, so run training before
+the evaluation and recording scripts. `requirements-lock.txt` holds the exact versions used (Python 3.13). Retraining
 baseline seed 0 on the same machine gave an identical training curve; other hardware or
 library versions may give somewhat different numbers.
 
@@ -68,6 +82,7 @@ src/rocket_landing/
   reporting.py    tables and plots
   recording.py    GIF export
 scripts/          command-line entry points
+demo/             four small trained agents for scripts/watch.py
 tests/            pytest suite
 results/          scores, curves, plots, GIFs
 ```

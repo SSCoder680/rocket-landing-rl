@@ -1,0 +1,22 @@
+# Virtual environment
+.venv/
+venv/
+
+# Trained models (regenerate with scripts/run_all.py)
+models/
+*.zip
+
+# Python and tool caches
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.cache/
+
+# Training console output
+logs/
+
+# Personal study notes, kept on this machine only
+LEARN.md
+
+.DS_Store

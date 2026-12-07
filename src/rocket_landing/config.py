@@ -38,6 +38,10 @@ EVAL_EPISODES = 100
 # Episode i is reset with EVAL_SEED + i, so every agent faces the same terrains.
 EVAL_SEED = 10_000
 
+# --- Learning snapshots (for the visual demo) --------------------------------
+# Training timesteps at which the baseline agent is saved. 0 is untrained.
+SNAPSHOT_STEPS = (0, 150_000, 300_000, 600_000, TOTAL_TIMESTEPS)
+
 # --- Reward shaping ----------------------------------------------------------
 # Experiment A: subtracted on every frame.
 TIME_PENALTY = 0.05

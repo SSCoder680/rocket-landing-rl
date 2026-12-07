@@ -47,6 +47,7 @@ def train(
     models_dir: Path = config.MODELS_DIR,
     curves_dir: Path = config.CURVES_DIR,
     wrapper_kwargs: dict[str, Any] | None = None,
+    callback: BaseCallback | None = None,
 ) -> Path:
     """Train one agent, save its model and training curve, return the model path."""
     # The networks are tiny, so one thread is fastest and lets runs share a CPU.
@@ -55,7 +56,8 @@ def train(
     env = DummyVecEnv([factory for _ in range(config.N_ENVS)])
     model = PPO("MlpPolicy", env, seed=seed, device="cpu", verbose=0, **config.PPO_PARAMS)
     logger = CurveLogger()
-    model.learn(total_timesteps=timesteps, callback=logger)
+    callbacks = [logger] if callback is None else [logger, callback]
+    model.learn(total_timesteps=timesteps, callback=callbacks)
     env.close()
 
     name = run_name(experiment, seed)

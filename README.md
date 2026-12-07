@@ -37,16 +37,34 @@ If installing Box2D fails with a `swig` error, run `pip install swig` and retry.
 
 ### Watch it fly
 
-No training needed. This opens a window and flies a trained agent:
+No training needed. This opens a window with the live score, flight readouts and a tally
+of landings, crashes and timeouts:
+
+![The live dashboard after three landings](results/plots/dashboard.png)
 
 ```bash
-python scripts/watch.py                              # the baseline agent, 3 landings
+python scripts/watch.py                              # the baseline agent, 10 attempts
+python scripts/watch.py --learning                   # watch it get better in 5 stages
 python scripts/watch.py --experiment improvement
 python scripts/watch.py --experiment hover_bonus --episodes 1   # the hover bug, about 20 s
 ```
 
-Add `--terrain-seed 123` for different terrain. The agents in `demo/` are the training
-seed 0 models.
+Keys: SPACE pause, F fast-forward, N next episode, Q quit. Add `--terrain-seed 123` for
+different terrain. The agents in `demo/` are the training seed 0 models.
+
+`--learning` flies saved snapshots of one training run (it does not train live), each on
+the same terrains. Over 100 evaluation episodes each
+([snapshots.json](demo/snapshots/snapshots.json)):
+
+| Training steps | Mean score | Landed | Crashed | Timed out |
+| --- | --- | --- | --- | --- |
+| 0 (untrained) | -320.6 | 0% | 100% | 0% |
+| 150,000 | -161.8 | 0% | 100% | 0% |
+| 300,000 | -105.2 | 0% | 37% | 63% |
+| 600,000 | 151.5 | 69% | 10% | 21% |
+| 1,000,000 | 261.1 | 100% | 0% | 0% |
+
+To regenerate the snapshots: `python scripts/make_snapshots.py`.
 
 ### Reproduce the results
 
@@ -81,8 +99,9 @@ src/rocket_landing/
   evaluation.py   unshaped evaluation and episode statistics
   reporting.py    tables and plots
   recording.py    GIF export
+  dashboard.py    live window with scores and landing tracker
 scripts/          command-line entry points
-demo/             four small trained agents for scripts/watch.py
+demo/             trained agents and learning snapshots for scripts/watch.py
 tests/            pytest suite
 results/          scores, curves, plots, GIFs
 ```

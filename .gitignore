@@ -16,7 +16,4 @@ __pycache__/
 # Training console output
 logs/
 
-# Personal study notes, kept on this machine only
-LEARN.md
-
 .DS_Store

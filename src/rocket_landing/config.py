@@ -46,6 +46,8 @@ TIME_PENALTY = 0.05
 HOVER_BONUS = 1.0
 UPRIGHT_MAX_ANGLE = 0.1  # radians (about 6 degrees)
 SLOW_MAX_SPEED = 0.2  # length of the (vx, vy) observation vector
+# Follow-up to B: other bonus sizes to try (see scripts/sweep_hover.py).
+HOVER_BONUS_SWEEP = (0.1,)
 
 # Experiment C: pay for getting steadier, charge for every frame.
 IMPROVEMENT_SCALE = 10.0

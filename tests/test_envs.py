@@ -38,3 +38,9 @@ def test_monitor_logs_unshaped_scores() -> None:
 def test_unknown_experiment_is_rejected() -> None:
     with pytest.raises(ValueError, match="Unknown experiment"):
         make_env("typo")
+
+
+def test_reward_values_can_be_overridden() -> None:
+    env = make_env("hover_bonus", bonus=0.1)
+    assert env.bonus == 0.1
+    env.close()

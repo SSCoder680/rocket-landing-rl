@@ -2,6 +2,7 @@
 
 import csv
 from pathlib import Path
+from typing import Any
 
 import torch
 from stable_baselines3 import PPO
@@ -45,11 +46,13 @@ def train(
     timesteps: int = config.TOTAL_TIMESTEPS,
     models_dir: Path = config.MODELS_DIR,
     curves_dir: Path = config.CURVES_DIR,
+    wrapper_kwargs: dict[str, Any] | None = None,
 ) -> Path:
     """Train one agent, save its model and training curve, return the model path."""
     # The networks are tiny, so one thread is fastest and lets runs share a CPU.
     torch.set_num_threads(1)
-    env = DummyVecEnv([env_factory(experiment) for _ in range(config.N_ENVS)])
+    factory = env_factory(experiment, **(wrapper_kwargs or {}))
+    env = DummyVecEnv([factory for _ in range(config.N_ENVS)])
     model = PPO("MlpPolicy", env, seed=seed, device="cpu", verbose=0, **config.PPO_PARAMS)
     logger = CurveLogger()
     model.learn(total_timesteps=timesteps, callback=logger)

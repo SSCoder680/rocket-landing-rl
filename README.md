@@ -44,6 +44,7 @@ python scripts/evaluate.py          # score every model, wrappers off
 python scripts/make_report.py       # tables and plots
 python scripts/record.py            # GIFs
 python scripts/analyze_hover.py     # look inside Experiment B
+python scripts/sweep_hover.py       # retry B with a smaller bonus
 ```
 
 `run_all.py` took about 3 minutes on an Apple M5 running 8 training jobs at once; expect
@@ -191,6 +192,22 @@ exploration found the hovering strategy, but that has not been tested. It shows 
 experiment here uses several seeds: with only seed 2, the hover bonus would have looked
 harmless.
 
+### Follow-up: a smaller bonus
+
+Lowering the bonus from 1.0 to 0.1 per frame, with everything else unchanged, removed the
+hovering in all three seeds ([scores](results/hover_sweep/scores.json), wrapper off, 100
+episodes each):
+
+| Hover bonus | Seed 0 | Seed 1 | Seed 2 |
+| --- | --- | --- | --- |
+| 1.0: landed / score | 0% / -115.1 | 0% / -56.9 | 100% / 244.9 |
+| 0.1: landed / score | 97% / 243.6 | 100% / 266.8 | 97% / 242.1 |
+
+This fits the arithmetic above: at 0.1, collecting the bonus forever is worth about
+`0.1 / (1 - 0.999) = 100`, no more than the landing reward alone, instead of about 1000.
+It does not locate the point where hovering starts, and a flat bonus is still exploitable
+in principle.
+
 ## Design decisions and tradeoffs
 
 - **Evaluate with the wrapper off.** Each wrapper changes what a point means. Scoring all
@@ -224,8 +241,9 @@ do not assert that training reaches a particular score.
   A and C differ from the baseline.
 - C changes two things at once (difference-based bonus and frame cost). An ablation with
   each one alone would show which matters.
-- The shaping values (0.05, 1.0, 10) were set once and not swept. A smaller hover bonus
-  might not cause the failure.
+- Shaping values were barely swept: only the hover bonus was tried at a second size (0.1).
+  Values in between would show where hovering starts, and the time penalty and improvement
+  scale were each tried once.
 - C uses a plain difference. Formal potential-based shaping
   ([Ng, Harada and Russell, 1999](https://people.eecs.berkeley.edu/~russell/papers/icml99-shaping.pdf))
   uses `gamma × Φ(next) - Φ(current)`, which is proven not to change the optimal policy.

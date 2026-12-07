@@ -1,0 +1,41 @@
+[
+  {
+    "bonus": 0.1,
+    "seed": 0,
+    "episodes": 100,
+    "mean_score": 243.61168421671334,
+    "std_score": 29.284745179378884,
+    "landing_rate": 0.97,
+    "pad_landing_rate": 0.97,
+    "crash_rate": 0.0,
+    "timeout_rate": 0.03,
+    "mean_length": 398.63,
+    "airborne_fraction": 0.8842938665704141
+  },
+  {
+    "bonus": 0.1,
+    "seed": 1,
+    "episodes": 100,
+    "mean_score": 266.83217211865815,
+    "std_score": 20.640206392849286,
+    "landing_rate": 1.0,
+    "pad_landing_rate": 1.0,
+    "crash_rate": 0.0,
+    "timeout_rate": 0.0,
+    "mean_length": 291.25,
+    "airborne_fraction": 0.8356870197505173
+  },
+  {
+    "bonus": 0.1,
+    "seed": 2,
+    "episodes": 100,
+    "mean_score": 242.10853371149113,
+    "std_score": 35.6534461642888,
+    "landing_rate": 0.97,
+    "pad_landing_rate": 0.97,
+    "crash_rate": 0.01,
+    "timeout_rate": 0.02,
+    "mean_length": 390.83,
+    "airborne_fraction": 0.8635974580073128
+  }
+]
